@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Contas — Entrar</title>
+<link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/login.css">
+</head>
+<body class="login-page">
+<div class="login-wrap">
+
+  <div class="login-hero">
+    <span class="login-logo">&#128176;</span>
+    <h1>Controle de Contas</h1>
+    <p>Organize contas a pagar, entradas e dívidas em um só lugar. Entre com seu usuário para começar.</p>
+  </div>
+
+  <div class="login-card">
+    <div class="login-tabs">
+      <button class="login-tab active" data-tab="login">Entrar</button>
+      <button class="login-tab" data-tab="cadastro">Criar conta</button>
+    </div>
+
+    <form id="formLogin" class="login-form">
+      <div class="field">
+        <label for="loginUsuario">Usuário</label>
+        <input type="text" id="loginUsuario" autocomplete="username" maxlength="32" required>
+      </div>
+      <div class="field">
+        <label for="loginSenha">Senha</label>
+        <input type="password" id="loginSenha" autocomplete="current-password" maxlength="128" required>
+      </div>
+      <button type="submit" class="login-submit">Entrar</button>
+    </form>
+
+    <form id="formCadastro" class="login-form hidden">
+      <div class="field">
+        <label for="cadUsuario">Usuário</label>
+        <input type="text" id="cadUsuario" autocomplete="username" minlength="3" maxlength="32"
+               pattern="[A-Za-z0-9._-]+" title="Letras, números, ponto, hífen e sublinhado" required>
+      </div>
+      <div class="field">
+        <label for="cadSenha">Senha</label>
+        <input type="password" id="cadSenha" autocomplete="new-password" minlength="8" maxlength="128" required>
+      </div>
+      <div class="field">
+        <label for="cadSenha2">Confirmar senha</label>
+        <input type="password" id="cadSenha2" autocomplete="new-password" minlength="8" maxlength="128" required>
+      </div>
+      <button type="submit" class="login-submit">Criar conta e entrar</button>
+    </form>
+
+    <p id="loginMsg" class="login-msg hidden"></p>
+  </div>
+
+</div>
+<script type="module" src="../src/features/auth/loginPage.js"></script>
+</body>
+</html>

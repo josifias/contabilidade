@@ -1,0 +1,11 @@
+{
+  "name": "controle-de-contas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Controle pessoal de contas a pagar, entradas e dívidas — HTML/CSS/JS puro com persistência no Supabase.",
+  "scripts": {
+    "dev": "npx --yes serve@14 . -l 3000",
+    "start": "npx --yes serve@14 . -l 3000"
+  }
+}

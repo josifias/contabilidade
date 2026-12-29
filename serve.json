@@ -1,0 +1,17 @@
+{
+  "public": ".",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "directoryListing": false,
+  "redirects": [
+    { "source": "/", "destination": "/public/login.html", "type": 302 }
+  ],
+  "rewrites": [
+    { "source": "/index.html", "destination": "/public/index.html" },
+    { "source": "/login.html", "destination": "/public/login.html" },
+    { "source": "/index", "destination": "/public/index.html" },
+    { "source": "/login", "destination": "/public/login.html" },
+    { "source": "/public/index", "destination": "/public/index.html" },
+    { "source": "/public/login", "destination": "/public/login.html" }
+  ]
+}
