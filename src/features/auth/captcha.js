@@ -37,6 +37,18 @@ export function tokenDoCaptcha(nome) {
   return tokens.get(nome);
 }
 
+// Espera o widget entregar o token (ele leva alguns segundos para verificar,
+// principalmente logo após abrir a página ou depois de uma tentativa).
+export async function aguardarTokenDoCaptcha(nome, limiteMs = 10000) {
+  const inicio = Date.now();
+  while (Date.now() - inicio < limiteMs) {
+    const token = tokens.get(nome);
+    if (token) return token;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  return undefined;
+}
+
 // Cada token só vale uma vez: depois de cada tentativa, pede um novo.
 export function reiniciarCaptcha(nome) {
   tokens.delete(nome);

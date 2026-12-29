@@ -1,7 +1,7 @@
 // Tela inicial: alterna entre "Entrar" e "Criar conta" e fala com o authService.
 import { getSessao } from "./session.js";
 import { login, registrarUsuario } from "./authService.js";
-import { captchaAtivo, garantirCaptcha, tokenDoCaptcha, reiniciarCaptcha } from "./captcha.js";
+import { captchaAtivo, garantirCaptcha, aguardarTokenDoCaptcha, reiniciarCaptcha } from "./captcha.js";
 
 // Se já existe sessão válida, vai direto para o app.
 getSessao().then((sessao) => {
@@ -49,8 +49,10 @@ function comBotao(form, nome, fn) {
     btn.textContent = "Aguarde...";
     limparMsg();
     try {
-      const token = tokenDoCaptcha(nome);
-      if (captchaAtivo && !token) throw new Error("Confirme a verificação de segurança antes de continuar.");
+      const token = captchaAtivo ? await aguardarTokenDoCaptcha(nome) : undefined;
+      if (captchaAtivo && !token) {
+        throw new Error("Não foi possível concluir a verificação de segurança. Aguarde o \"Sucesso!\" do Cloudflare, ou recarregue a página e tente de novo.");
+      }
       await fn(token);
       window.location.href = "index.html";
     } catch (err) {
