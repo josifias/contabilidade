@@ -31,6 +31,7 @@
         <label for="loginSenha">Senha</label>
         <input type="password" id="loginSenha" autocomplete="current-password" maxlength="128" required>
       </div>
+      <div id="captchaLogin" class="captcha"></div>
       <button type="submit" class="login-submit">Entrar</button>
     </form>
 
@@ -48,6 +49,7 @@
         <label for="cadSenha2">Confirmar senha</label>
         <input type="password" id="cadSenha2" autocomplete="new-password" minlength="8" maxlength="128" required>
       </div>
+      <div id="captchaCadastro" class="captcha"></div>
       <button type="submit" class="login-submit">Criar conta e entrar</button>
     </form>
 
@@ -55,6 +57,7 @@
   </div>
 
 </div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script type="module" src="../src/features/auth/loginPage.js"></script>
 </body>
 </html>

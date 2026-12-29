@@ -144,3 +144,5 @@
   border-color: #f2b8b8;
   color: #b02a2a;
 }
+
+.captcha { min-height: 65px; margin: 4px 0 12px; display: flex; justify-content: center; }

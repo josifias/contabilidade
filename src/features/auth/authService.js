@@ -14,6 +14,7 @@ const SENHA_MIN = 8;
 const SENHA_MAX = 128;
 const ERRO_CONEXAO = "Não foi possível conectar. Tente novamente em instantes.";
 const ERRO_CRED = "Usuário ou senha inválidos.";
+const ERRO_CAPTCHA = "Não foi possível confirmar que você não é um robô. Tente de novo.";
 
 export function normalizarUsuario(usuario) {
   return String(usuario ?? "").trim().toLowerCase().slice(0, USUARIO_MAX);
@@ -35,17 +36,19 @@ function validarCredenciais(usuario, senha) {
   if (senha.length > SENHA_MAX) throw new Error(`A senha pode ter no máximo ${SENHA_MAX} caracteres.`);
 }
 
-export async function registrarUsuario(usuarioRaw, senhaRaw) {
+export async function registrarUsuario(usuarioRaw, senhaRaw, captchaToken) {
   const usuario = normalizarUsuario(usuarioRaw);
   const senha = String(senhaRaw ?? "");
   validarCredenciais(usuario, senha);
 
   const { data, error } = await supabase.auth.signUp({
     email: usuarioParaEmail(usuario),
-    password: senha
+    password: senha,
+    options: { captchaToken }
   });
 
   if (error) {
+    if (/captcha/i.test(error.message)) throw new Error(ERRO_CAPTCHA);
     if (/already registered|already exists|User already/i.test(error.message)) {
       throw new Error("Esse usuário já existe. Faça login.");
     }
@@ -63,16 +66,18 @@ export async function registrarUsuario(usuarioRaw, senhaRaw) {
   return { id: data.user.id, usuario };
 }
 
-export async function login(usuarioRaw, senhaRaw) {
+export async function login(usuarioRaw, senhaRaw, captchaToken) {
   const usuario = normalizarUsuario(usuarioRaw);
   const senha = String(senhaRaw ?? "").slice(0, SENHA_MAX);
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email: usuarioParaEmail(usuario),
-    password: senha
+    password: senha,
+    options: { captchaToken }
   });
 
   if (error) {
+    if (/captcha/i.test(error.message)) throw new Error(ERRO_CAPTCHA);
     if (/invalid login credentials/i.test(error.message)) throw new Error(ERRO_CRED);
     if (/email not confirmed/i.test(error.message)) {
       throw new Error('Conta não confirmada. Desligue "Confirm email" no painel do Supabase.');

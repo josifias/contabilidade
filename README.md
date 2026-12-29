@@ -88,4 +88,5 @@ serve.json              config do dev server (redirect da raiz + sem listagem)
 - `vercel.json` envia cabeçalhos de segurança (CSP restrita, HSTS, X-Frame-Options, entre outros). Os scripts não usam código inline.
 - Todo texto vindo do usuário passa por `escapeHtml` antes de ir para o HTML.
 - Nunca coloque a chave `service_role` ou senhas neste repositório.
-- Em Authentication do Supabase: ligue CAPTCHA, ative a proteção contra senhas vazadas e revise os limites de requisição.
+- CAPTCHA (Cloudflare Turnstile): a Site Key é pública e fica em `src/config/env.js`; a **Secret Key fica só no painel do Supabase** (Authentication > Bot and Abuse Protection), nunca no repositório.
+- Em Authentication do Supabase: ative também a proteção contra senhas vazadas e revise os limites de requisição.

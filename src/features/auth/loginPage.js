@@ -1,6 +1,7 @@
 // Tela inicial: alterna entre "Entrar" e "Criar conta" e fala com o authService.
 import { getSessao } from "./session.js";
 import { login, registrarUsuario } from "./authService.js";
+import { captchaAtivo, garantirCaptcha, tokenDoCaptcha, reiniciarCaptcha } from "./captcha.js";
 
 // Se já existe sessão válida, vai direto para o app.
 getSessao().then((sessao) => {
@@ -28,10 +29,18 @@ document.querySelectorAll(".login-tab").forEach((tab) => {
     formLogin.classList.toggle("hidden", alvo !== "login");
     formCadastro.classList.toggle("hidden", alvo !== "cadastro");
     limparMsg();
+    iniciarCaptchaDaAba(alvo);
   });
 });
 
-function comBotao(form, fn) {
+// Cria o widget da aba visível (widgets em elementos ocultos não renderizam direito).
+function iniciarCaptchaDaAba(alvo) {
+  if (alvo === "cadastro") garantirCaptcha("cadastro", document.getElementById("captchaCadastro"));
+  else garantirCaptcha("login", document.getElementById("captchaLogin"));
+}
+iniciarCaptchaDaAba("login");
+
+function comBotao(form, nome, fn) {
   return async (e) => {
     e.preventDefault();
     const btn = form.querySelector("button[type=submit]");
@@ -40,9 +49,12 @@ function comBotao(form, fn) {
     btn.textContent = "Aguarde...";
     limparMsg();
     try {
-      await fn();
+      const token = tokenDoCaptcha(nome);
+      if (captchaAtivo && !token) throw new Error("Confirme a verificação de segurança antes de continuar.");
+      await fn(token);
       window.location.href = "index.html";
     } catch (err) {
+      reiniciarCaptcha(nome);
       mostrarMsg(err.message || "Algo deu errado. Tente novamente.", "erro");
       btn.disabled = false;
       btn.textContent = textoOriginal;
@@ -50,16 +62,16 @@ function comBotao(form, fn) {
   };
 }
 
-formLogin.addEventListener("submit", comBotao(formLogin, async () => {
+formLogin.addEventListener("submit", comBotao(formLogin, "login", async (token) => {
   const usuario = document.getElementById("loginUsuario").value;
   const senha = document.getElementById("loginSenha").value;
-  await login(usuario, senha);
+  await login(usuario, senha, token);
 }));
 
-formCadastro.addEventListener("submit", comBotao(formCadastro, async () => {
+formCadastro.addEventListener("submit", comBotao(formCadastro, "cadastro", async (token) => {
   const usuario = document.getElementById("cadUsuario").value;
   const senha = document.getElementById("cadSenha").value;
   const senha2 = document.getElementById("cadSenha2").value;
   if (senha !== senha2) throw new Error("As senhas não conferem.");
-  await registrarUsuario(usuario, senha);
+  await registrarUsuario(usuario, senha, token);
 }));

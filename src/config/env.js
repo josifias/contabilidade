@@ -13,3 +13,8 @@ export const SUPABASE_PROJECT_REF = "qltkrmpftevxkxzliejl";
 // Precisa ter um ponto para passar na validação de formato do Supabase.
 // Se o Supabase recusar este domínio, troque por outro (ex.: "usuarios.test").
 export const AUTH_EMAIL_DOMAIN = "contausuario.local";
+
+// CAPTCHA (Cloudflare Turnstile). A Site Key é pública por design; a Secret Key
+// fica só no painel do Supabase (Authentication > Bot and Abuse Protection).
+// Deixe vazio para desligar o widget (útil em desenvolvimento).
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAHIL73dhpmy8ovWy";
